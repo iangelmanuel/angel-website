@@ -9,7 +9,7 @@ import icon from "astro-icon"
 export default defineConfig({
   site: "https://angel-website-pi.vercel.app/",
   output: "static",
-  adapter: vercel({ webAnalytics: true }),
+  adapter: vercel({ webAnalytics: { enabled: true } }),
   trailingSlash: "never",
   compressHTML: true,
   integrations: [react(), icon()],

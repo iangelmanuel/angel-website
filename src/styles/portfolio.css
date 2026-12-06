@@ -76,6 +76,7 @@
   --border: oklch(0.24 0.012 285);
   --border-soft: oklch(0.185 0.01 285);
   --accent: oklch(0.72 0.16 258);
+  --gray: oklch(0.5 0.01 285);
   --cyan: oklch(0.75 0.12 210);
   --green: oklch(0.72 0.16 150);
   --orange: oklch(0.79 0.15 55);

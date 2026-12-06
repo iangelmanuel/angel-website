@@ -1,0 +1,17 @@
+title: "xlr8"
+description: "Terminal todo en uno ultrarrápida acelerada por GPU, escrita en Rust y wgpu. Diseñada para el desarrollo diario y flujos con IA, incluye bloques de comandos, explorador de archivos, visor de código y diffs, navegador local integrado y estadísticas de uso de IA."
+publishDate: 2026-11-29
+technologies:
+  - Rust
+  - wgpu
+  - winit
+  - alacritty_terminal
+  - portable-pty
+  - wry
+githubUrl:
+  url: "https://github.com/iangelmanuel/xlr8"
+  isPrivate: false
+liveUrl: "https://xlr8.vercel.app"
+image: "../../assets/projects/xlr8-project.webp"
+featured: true
+status: "in-progress"

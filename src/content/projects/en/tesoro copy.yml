@@ -1,0 +1,17 @@
+title: "Tesoro"
+description: "Web application for managing personal and business finances. It allows users to organize their money, track expenses and income, and generate visual reports for a better understanding of their financial situation."
+publishDate: 2026-10-29
+technologies:
+  - Next.js
+  - React
+  - Supabase
+  - TypeScript
+  - Tailwind CSS
+  - Shadcn UI
+githubUrl:
+  url: "https://github.com/iangelmanuel/tesoro-app"
+  isPrivate: false
+liveUrl: "https://tesoro-app-eosin.vercel.app"
+image: "../../assets/projects/tesoro-app-project.webp"
+featured: true
+status: "completed"

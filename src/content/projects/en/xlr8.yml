@@ -11,7 +11,7 @@ technologies:
 githubUrl:
   url: "https://github.com/iangelmanuel/xlr8"
   isPrivate: false
-liveUrl: "https://xlr8.vercel.app"
+liveUrl: "https://xlr8-website-chi.vercel.app"
 image: "../../assets/projects/xlr8-project.webp"
 featured: true
 status: "in-progress"

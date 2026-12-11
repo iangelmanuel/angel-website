@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.2] — 2026-12-11
+
+Hojas de vida descargables revisadas y dependencias actualizadas.
+
+### Changed
+
+- Reemplazadas `public/docs/cv-angel-dm.pdf` (ES) y `cv-angel-dm-en.pdf` (EN) por la versión revisada, todavía de una página: encabezado sin «Fundador», logros de Verlun e Importex reescritos, proyectos sin enlaces (pensada para imprimir), cursos y resultados de Saber Pro 2026 actualizados, fechas de estudio (ene. 2021 – dic. 2026), nuevo punto en liderazgo, Rust en habilidades (sin Tailwind CSS) y redacción ajustada a la norma de la RAE.
+- Las URLs de descarga no cambian: `Hero.astro` sigue sirviendo cada archivo según el idioma activo.
+- **Dependencias** a su última versión exacta: Astro 7.5.0, `@astrojs/react` 7.1.10,
+  `@astrojs/vercel` 12.0.1, lucide-react 1.89.0, react-hook-form 7.93.0, resend 6.43.1
+  y typescript-eslint 8.75.0.
+
+### Notes
+
+- TypeScript se mantiene en 6.0.3 (TypeScript 7 sigue sin soporte en `astro check` ni `typescript-eslint`).
+- `packageManager` se mantiene en pnpm 12.18.0; hay disponible la 12.29.0.
+
 ## [1.10.1] — 2026-12-10
 
 Actualización de las hojas de vida descargables.

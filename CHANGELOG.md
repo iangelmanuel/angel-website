@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.10.1] — 2026-12-10
+
+Actualización de las hojas de vida descargables.
+
+### Changed
+
+- Reemplazadas las hojas de vida en `public/docs/`: `cv-angel-dm.pdf` (ES) y `cv-angel-dm-en.pdf` (EN) por las nuevas versiones de una página, con el perfil de Negocios y Finanzas Internacionales, la experiencia profesional, educación, liderazgo y habilidades actualizados.
+- Las URLs de descarga no cambian: `Hero.astro` sigue sirviendo cada archivo según el idioma activo.
+
 ## [1.10.0] — 2026-11-09
 
 Estandarización del proyecto y actualización a Node.js 26 (LTS).

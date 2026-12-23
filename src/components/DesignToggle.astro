@@ -1,21 +1,20 @@
 ---
 import { Briefcase, SquareTerminal } from "lucide-react"
 
-import { useI18n } from "@/i18n"
+import { ui, useI18n } from "@/i18n"
 import { getAlternateDesignUrl } from "@/libs/alternate-url"
 
-const { lang, design } = useI18n(Astro)
+const { t, lang, design } = useI18n(Astro)
 
 const href = getAlternateDesignUrl(Astro.url, lang)
-const label =
-  design === "TERMINAL" ? "Ver presentación formal" : "Ver portafolio terminal"
+const label = design === "TERMINAL" ? t(ui.nav.toFormal) : t(ui.nav.toTerminal)
 ---
 
 <a
   href={href}
   aria-label={label}
   title={label}
-  class="icon-btn mr-0 size-8 transition-transform duration-300 hover:scale-110 sm:size-10"
+  class="icon-btn mr-0 size-11 transition-transform duration-300 hover:scale-110 sm:size-10"
 >
   {design === "TERMINAL" ? (
     <Briefcase className="size-4 sm:size-5" />

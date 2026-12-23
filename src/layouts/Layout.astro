@@ -58,7 +58,7 @@ const { lang, design } = useI18n(Astro)
 <html
   lang={lang}
   data-design={design}
-  class="scroll-smooth"
+  class="motion-safe:scroll-smooth"
 >
   <head>
     <BaseHead
@@ -117,7 +117,7 @@ const { lang, design } = useI18n(Astro)
       position="top-right"
       richColors
       duration={3000}
-      client:visible
+      client:idle
     />
 
     <Footer />

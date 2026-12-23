@@ -1,6 +1,8 @@
 ---
 import { Menu, X } from "lucide-react"
 
+import { ui, useI18n } from "@/i18n"
+
 import type { NavItem } from "@/types/navigation"
 
 interface Props {
@@ -8,79 +10,121 @@ interface Props {
 }
 
 const { navItems } = Astro.props
+const { t } = useI18n(Astro)
+const nav = t(ui.nav)
 ---
 
 <button
   id="mobile-menu-button"
   type="button"
-  aria-label="Open Mobile Menu"
-  class="icon-btn mr-0 size-8 transition-transform duration-300 hover:scale-110 sm:size-10 lg:hidden"
+  aria-label={nav.openMenu}
+  aria-controls="mobile-menu"
+  aria-expanded="false"
+  class="icon-btn mr-0 size-11 transition-transform duration-300 hover:scale-110 sm:size-10 lg:hidden"
 >
-  <Menu className="size-4 scale-100 rotate-0 transition-all duration-300 sm:size-5" />
+  <Menu className="size-4 sm:size-5" />
 </button>
 
 <aside
   id="mobile-menu"
-  class="menu-panel fixed top-0 right-0 z-50 min-h-screen w-80 translate-x-full p-5 transition-transform duration-300 lg:hidden"
+  aria-label={nav.menuLabel}
+  inert
+  class="menu-panel fixed top-0 right-0 z-50 min-h-screen w-80 max-w-[85vw] translate-x-full p-5 transition-transform duration-300 lg:hidden"
 >
   <header class="flex items-center justify-end">
     <button
       id="close-mobile-menu-button"
       type="button"
-      aria-label="Close Mobile Menu"
-      class="icon-btn size-8 transition-transform duration-300 hover:scale-110 sm:size-10"
+      aria-label={nav.closeMenu}
+      class="icon-btn size-11 transition-transform duration-300 hover:scale-110 sm:size-10"
     >
-      <X className="size-4 scale-100 rotate-0 transition-all duration-300 sm:size-5" />
+      <X className="size-4 sm:size-5" />
     </button>
   </header>
 
-  <main class="mt-4 flex flex-col space-y-4">
+  <div class="mt-4 flex flex-col space-y-2">
     {navItems.map((item) => (
       <a
-        id="mobile-menu-item"
+        data-menu-item
         href={item.href}
-        class="menu-item"
+        class="menu-item flex min-h-11 items-center"
       >
         {item.label}
       </a>
     ))}
-  </main>
+  </div>
 </aside>
 
 <script>
-  import { $ } from "@/libs/dom-selector"
+  import { $, $$ } from "@/libs/dom-selector"
+
+  let controller: AbortController | undefined
 
   document.addEventListener("astro:page-load", () => {
+    // Los listeners de document sobreviven a la navegación: se renuevan aquí
+    controller?.abort()
+    controller = new AbortController()
+    const { signal } = controller
+
     const $button = $("#mobile-menu-button") as HTMLButtonElement
     const $menu = $("#mobile-menu") as HTMLElement
     const $closeButton = $("#close-mobile-menu-button") as HTMLButtonElement
-    const $menuItems = document.querySelectorAll("#mobile-menu-item")
 
-    const closeMenu = () => {
-      $menu.classList.add("translate-x-full")
-      $menu.classList.remove("translate-x-0")
+    const isOpen = () => !$menu.inert
+
+    const setOpen = (open: boolean) => {
+      $menu.inert = !open
+      $menu.classList.toggle("translate-x-full", !open)
+      $menu.classList.toggle("translate-x-0", open)
+      $button.setAttribute("aria-expanded", String(open))
+    }
+
+    const closeAndRefocus = () => {
+      setOpen(false)
+      $button.focus({ preventScroll: true })
     }
 
     $button.addEventListener("click", () => {
-      $menu.classList.toggle("translate-x-full")
-      $menu.classList.toggle("translate-x-0")
+      setOpen(true)
+      $closeButton.focus({ preventScroll: true })
     })
 
-    $closeButton.addEventListener("click", closeMenu)
+    $closeButton.addEventListener("click", closeAndRefocus)
 
-    $menuItems.forEach((item) => item.addEventListener("click", closeMenu))
+    $$("[data-menu-item]").forEach((item) =>
+      item.addEventListener("click", () => setOpen(false))
+    )
 
-    document.addEventListener("click", (event) => {
-      if (
-        !$menu.contains(event.target as Node) &&
-        !$button.contains(event.target as Node)
-      ) {
-        closeMenu()
-      }
+    $menu.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget as Node | null
+      if (next && !$menu.contains(next)) setOpen(false)
     })
 
-    document.addEventListener("scroll", () => {
-      if ($menu.classList.contains("translate-x-0")) closeMenu()
-    })
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key === "Escape" && isOpen()) closeAndRefocus()
+      },
+      { signal }
+    )
+
+    document.addEventListener(
+      "click",
+      (event) => {
+        const target = event.target as Node
+        if (isOpen() && !$menu.contains(target) && !$button.contains(target)) {
+          setOpen(false)
+        }
+      },
+      { signal }
+    )
+
+    document.addEventListener(
+      "scroll",
+      () => {
+        if (isOpen()) setOpen(false)
+      },
+      { signal, passive: true }
+    )
   })
 </script>

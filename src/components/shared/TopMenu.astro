@@ -7,7 +7,7 @@ import ToggleLanguage from "../ToggleLanguage.astro"
 import { ModeToggle } from "../ModeToggle"
 
 import { SITE } from "@/config/site"
-import { useI18n } from "@/i18n"
+import { ui, useI18n } from "@/i18n"
 import { routes } from "@/config/routes"
 
 const { t, lang, design } = useI18n(Astro)
@@ -49,10 +49,13 @@ const navItems = t(SITE.navigation).map(({ name, href }) => ({
         ))}
       </div>
 
-      <div class="flex items-center justify-center gap-2 px-5 sm:space-x-3 lg:px-0">
+      <div class="flex items-center justify-center gap-1.5 px-5 sm:gap-2 sm:space-x-3 lg:px-0">
         <DesignToggle />
         <ToggleLanguage />
-        <ModeToggle client:load />
+        <ModeToggle
+          label={t(ui.nav.toggleTheme)}
+          client:load
+        />
         <AsideMobileMenu navItems={navItems} />
       </div>
     </div>
@@ -64,24 +67,26 @@ const navItems = t(SITE.navigation).map(({ name, href }) => ({
 
   document.addEventListener("astro:page-load", () => {
     window.addEventListener("scroll", handleScroll, { passive: true })
+
+    // Al llegar con el teclado, la barra oculta vuelve a mostrarse
+    $("#top-menu")?.addEventListener("focusin", () => setHidden(false))
   })
 
   let lastScrollTop = 0
 
-  function handleScroll() {
+  function setHidden(hidden: boolean) {
     const $topMenu = $("#top-menu") as HTMLElement
 
+    $topMenu.classList.toggle("opacity-0", hidden)
+    $topMenu.classList.toggle("pointer-events-none", hidden)
+    $topMenu.classList.toggle("opacity-100", !hidden)
+    $topMenu.classList.toggle("top-bar-scrolled", !hidden && window.scrollY > 0)
+  }
+
+  function handleScroll() {
     const { scrollY } = window
 
-    if (scrollY > lastScrollTop) {
-      $topMenu.classList.remove("top-bar-scrolled")
-      $topMenu.classList.remove("opacity-100")
-      $topMenu.classList.add("opacity-0")
-    } else {
-      $topMenu.classList.add("top-bar-scrolled")
-      $topMenu.classList.remove("opacity-0")
-      $topMenu.classList.add("opacity-100")
-    }
+    setHidden(scrollY > 0 && scrollY > lastScrollTop)
 
     lastScrollTop = scrollY <= 0 ? 0 : scrollY
   }

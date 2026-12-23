@@ -13,6 +13,26 @@ export const ui = {
     }
   },
 
+  nav: {
+    toFormal: {
+      es: "Ver presentación formal",
+      en: "View formal version"
+    },
+    toTerminal: {
+      es: "Ver portafolio terminal",
+      en: "View terminal version"
+    },
+    // En el idioma de destino, para quien no entiende el actual
+    toggleLanguage: { es: "View in English", en: "Ver en español" },
+    toggleTheme: {
+      es: "Cambiar entre tema claro y oscuro",
+      en: "Switch between light and dark theme"
+    },
+    openMenu: { es: "Abrir menú", en: "Open menu" },
+    closeMenu: { es: "Cerrar menú", en: "Close menu" },
+    menuLabel: { es: "Menú principal", en: "Main menu" }
+  },
+
   hero: {
     yearExp: {
       es: `${YEARS_OF_EXPERIENCE}+ años de experiencia`,

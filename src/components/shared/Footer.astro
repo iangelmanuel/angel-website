@@ -16,12 +16,13 @@ const { t } = useI18n(Astro)
         <p class="muted-text text-xs sm:text-sm">{t(ui.hero.title)}</p>
       </div>
 
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-3">
         <a
           href={SITE.social.github.url}
+          aria-label="GitHub"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3.5 sm:p-3"
         >
           <Icon
             name="github"
@@ -30,9 +31,10 @@ const { t } = useI18n(Astro)
         </a>
         <a
           href={SITE.social.linkedin.url}
+          aria-label="LinkedIn"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3.5 sm:p-3"
         >
           <Icon
             name="linkedin"
@@ -41,9 +43,10 @@ const { t } = useI18n(Astro)
         </a>
         <a
           href={SITE.social.x.url}
+          aria-label="X"
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3.5 sm:p-3"
         >
           <Icon
             name="x"
@@ -52,7 +55,8 @@ const { t } = useI18n(Astro)
         </a>
         <a
           href={`mailto:${SITE.contact.email}`}
-          class="social-link p-2"
+          aria-label="Email"
+          class="social-link p-3.5 sm:p-3"
         >
           <Mail className="size-4 sm:h-5 sm:w-5" />
         </a>

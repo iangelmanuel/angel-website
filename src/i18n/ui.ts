@@ -7,8 +7,8 @@ export const ui = {
     certificates: {
       title: { es: "Certificaciones", en: "Certifications" },
       description: {
-        es: "Explora las certificaciones y cursos completados por Angel De La Torre, un Desarrollador Full Stack y de Teléfonos. Valida mis habilidades y conocimientos a través de credenciales reconocidas.",
-        en: "Explore the certifications and courses completed by Angel De La Torre, a Full Stack and Phone Developer. Validate my skills and knowledge through recognized credentials."
+        es: "Explora las certificaciones y cursos completados por Angel De La Torre, un Desarrollador Full Stack y Móvil. Valida mis habilidades y conocimientos a través de credenciales reconocidas.",
+        en: "Explore the certifications and courses completed by Angel De La Torre, a Full Stack and Mobile Developer. Validate my skills and knowledge through recognized credentials."
       }
     }
   },
@@ -34,18 +34,19 @@ export const ui = {
   },
 
   hero: {
+    photoAlt: { es: "Foto de", en: "Photo of" },
     yearExp: {
       es: `${YEARS_OF_EXPERIENCE}+ años de experiencia`,
       en: `${YEARS_OF_EXPERIENCE}+ years of experience`
     },
     greeting: { es: "Hola, soy ", en: "Hi, I'm " },
     title: {
-      es: "Desarrollador Full Stack y de Teléfonos",
-      en: "Full Stack and Phone Developer"
+      es: "Desarrollador Full Stack y Móvil",
+      en: "Full Stack and Mobile Developer"
     },
     description: {
-      es: `Construyo experiencias digitales excepcionales que son rápidas, accesibles, visualmente atractivas y responsivas. Actualmente enfocado en desarrollar productos de <a href="${SITE.info.work.url}" target="_blank" rel="noopener noreferrer" class="font-semibold">${SITE.info.work.company}</a>.`,
-      en: `I build exceptional digital experiences that are fast, accessible, visually appealing, and responsive. Currently focused on developing products at <a href="${SITE.info.work.url}" target="_blank" rel="noopener noreferrer" class="font-semibold">${SITE.info.work.company}</a>.`
+      es: `Construyo productos web, herramientas con IA y software de escritorio. Hoy, en <a href="${SITE.info.work.url}" target="_blank" rel="noopener noreferrer" class="font-semibold">${SITE.info.work.company}</a>.`,
+      en: `I build web products, AI tools, and desktop software. Currently at <a href="${SITE.info.work.url}" target="_blank" rel="noopener noreferrer" class="font-semibold">${SITE.info.work.company}</a>.`
     },
     primaryBtn: {
       TERMINAL: { es: "./ver-proyectos", en: "./view-projects" },
@@ -64,8 +65,8 @@ export const ui = {
       FORMAL: { es: "Quién soy", en: "About" }
     },
     description1: {
-      es: "Soy un Desarrollador Full Stack con pasión por crear experiencias digitales hermosas, funcionales y centradas en el usuario. Con más de 2 años de experiencia en el campo, siempre busco nuevas formas innovadoras de dar vida a las visiones de mis clientes.",
-      en: "I'm a Full Stack Developer with a passion for creating beautiful, functional, and user-centered digital experiences. With over 2 years of experience in the field, I'm always looking for innovative ways to bring my clients' visions to life."
+      es: `Soy un Desarrollador Full Stack con pasión por crear experiencias digitales hermosas, funcionales y centradas en el usuario. Con más de ${YEARS_OF_EXPERIENCE} años de experiencia en el campo, siempre busco nuevas formas innovadoras de dar vida a las visiones de mis clientes.`,
+      en: `I'm a Full Stack Developer with a passion for creating beautiful, functional, and user-centered digital experiences. With over ${YEARS_OF_EXPERIENCE} years of experience in the field, I'm always looking for innovative ways to bring my clients' visions to life.`
     },
     description2: {
       es: "Creo que el diseño es más que solo hacer que algo se vea bien: se trata de resolver problemas y crear experiencias intuitivas y agradables para los usuarios.",
@@ -81,7 +82,7 @@ export const ui = {
       list: [
         {
           label: "Frontend",
-          skills: ["Astro", "React", "Next.js", "Tailwind CSS"]
+          skills: ["TypeScript", "Astro", "React", "Next.js", "Tailwind CSS"]
         },
         {
           label: "Backend",
@@ -93,6 +94,10 @@ export const ui = {
             "Supabase",
             "MongoDB"
           ]
+        },
+        {
+          label: { es: "Escritorio", en: "Desktop" },
+          skills: ["Rust", "wgpu"]
         },
         { label: "DevOps", skills: ["Git", "Vercel", "Cloudflare"] }
       ]
@@ -131,6 +136,18 @@ export const ui = {
     demo: {
       TERMINAL: { es: "abrir", en: "open" },
       FORMAL: "Demo"
+    },
+    imageAlt: { es: "Captura de", en: "Screenshot of" },
+    repo: {
+      public: { es: "Código", en: "Code" },
+      private: { es: "Código privado", en: "Private code" }
+    },
+    status: {
+      "completed": null,
+      "in-progress": { es: "En desarrollo", en: "In progress" },
+      "planned": { es: "Planeado", en: "Planned" },
+      "paused": { es: "En pausa", en: "Paused" },
+      "beta": { es: "Beta", en: "Beta" }
     }
   },
 
@@ -197,6 +214,7 @@ export const ui = {
 
     submit: {
       label: { es: "Enviar mensaje", en: "Send message" },
+      pendingLabel: { es: "Enviando…", en: "Sending…" },
       errorMessage: {
         es: "No se pudo enviar tu mensaje. Lo que escribiste sigue aquí: inténtalo de nuevo o escríbeme a",
         en: "Your message couldn't be sent. What you wrote is still here: try again or email me at"
@@ -234,7 +252,6 @@ export const ui = {
             es: "Por favor, ingresa un correo electrónico válido",
             en: "Please enter a valid email address"
           }
-      pendingLabel: { es: "Enviando…", en: "Sending…" },
         }
       },
       subject: {

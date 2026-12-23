@@ -14,19 +14,23 @@ type Props = {
   id: string
   index: number
   data: CollectionEntry<"projects">["data"]
+  isLead?: boolean
+  isWide?: boolean
 }
 
-const { id, index, data } = Astro.props
+const { id, index, data, isLead = false, isWide = false } = Astro.props
 
-const { t, design } = useI18n(Astro)
+const { t, lang, design } = useI18n(Astro)
 const projects = t(ui.projects)
 
 const slug = id.split("/").pop()
-const accent = getCardAccent(index)
+const accent = isLead ? "accent" : getCardAccent(index)
+const status = projects.status[data.status]
+const visibleTechnologies = isLead ? 6 : 4
 ---
 
 <article
-  class="win-card group"
+  class:list={["win-card group", { "md:col-span-2": isWide }]}
   style={`--card-color: var(--${accent})`}
 >
   {design === "TERMINAL" && (
@@ -40,74 +44,96 @@ const accent = getCardAccent(index)
     </div>
   )}
 
-  <div class="win-card-body">
-    <header class="media-frame aspect-video overflow-hidden">
+  <div class:list={["win-card-body", { "md:flex-row md:gap-6": isWide }]}>
+    <header
+      class:list={[
+        "media-frame aspect-video overflow-hidden",
+        { "shrink-0 md:w-1/2 md:self-start": isWide }
+      ]}
+    >
       <Image
         src={data.image}
-        alt={`${data.title} Image`}
+        alt={`${projects.imageAlt} ${data.title}`}
         width={800}
         height={450}
         loading="lazy"
-        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-115"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
       />
     </header>
 
-    <div class="mt-4 flex items-start gap-2">
-      <h3 class="win-card-title min-w-0 flex-1">
+    <div
+      class:list={["mt-4 flex flex-1 flex-col gap-1.5", { "md:mt-0": isWide }]}
+    >
+      <h3 class="win-card-title">
         {design === "TERMINAL" && <span class="win-card-prompt">&gt;</span>}
         {data.title}
       </h3>
 
-      {data.githubUrl.isPrivate ? (
-        <span class="chip shrink-0">Private</span>
-      ) : (
+      <div class="card-meta flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span class="flex items-center gap-1.5">
+          <Calendar className="size-3.5" />
+          {dateFormatter(data.publishDate, lang, {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+          })}
+        </span>
+        {status && <span class="project-status">{status}</span>}
+      </div>
+
+      <p
+        class:list={[
+          "card-text mt-1 mb-3 text-start",
+          { "line-clamp-4": !isWide }
+        ]}
+      >
+        {data.description}
+      </p>
+
+      <div class="mb-4 flex flex-wrap gap-1.5 sm:gap-2">
+        {data.technologies.slice(0, visibleTechnologies).map((tag) => (
+          <span class="chip chip-solid">{tag}</span>
+        ))}
+        {data.technologies.length > visibleTechnologies && (
+          <span class="chip chip-solid">
+            +{data.technologies.length - visibleTechnologies}
+          </span>
+        )}
+      </div>
+
+      <footer class="mt-auto flex items-center gap-2 sm:gap-3">
         <a
-          href={data.githubUrl.url}
+          href={data.liveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="chip chip-link shrink-0 gap-1"
+          class:list={[
+            "btn-sm flex-1",
+            isLead ? "btn-primary" : "btn-secondary"
+          ]}
         >
-          <Icon
-            name="github"
-            size="1em"
-          />
-          <span>Public</span>
+          <ExternalLink className="size-3" />
+          {projects.demo}
+          <span class="sr-only">{data.title}</span>
         </a>
-      )}
+
+        {data.githubUrl.isPrivate ? (
+          <span class="card-meta px-2">{projects.repo.private}</span>
+        ) : (
+          <a
+            href={data.githubUrl.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary btn-sm"
+          >
+            <Icon
+              name="github"
+              size="1em"
+            />
+            {projects.repo.public}
+            <span class="sr-only">{data.title}</span>
+          </a>
+        )}
+      </footer>
     </div>
-
-    <span class="card-meta flex items-center gap-1.5">
-      <Calendar className="size-3.5" />
-      {dateFormatter(data.publishDate, {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      })}
-    </span>
-
-    <p class="card-text mt-1.5 mb-3 line-clamp-2 text-start sm:mb-4">
-      {data.description}
-    </p>
-
-    <div class="mb-3 flex flex-wrap gap-1.5 sm:mb-4 sm:gap-2">
-      {data.technologies.slice(0, 4).map((tag) => (
-        <span class="chip chip-solid">{tag}</span>
-      ))}
-      {data.technologies.length > 4 && (
-        <span class="chip chip-solid">+{data.technologies.length - 4}</span>
-      )}
-    </div>
-
-    <footer class="mt-auto flex items-center gap-2 sm:gap-3">
-      <a
-        href={data.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="btn-primary btn-sm w-full"
-      >
-        <ExternalLink className="size-3" />
-        {projects.demo}
-      </a>
-    </footer>
   </div>
 </article>

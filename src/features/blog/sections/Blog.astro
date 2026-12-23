@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 
+import SectionHeading from "@/components/shared/SectionHeading.astro"
 import BlogPostCard from "../components/BlogPostCard.astro"
 
 import { ui, useI18n } from "@/i18n"
@@ -24,9 +25,11 @@ const recentPosts = blogCollection
     class="compact-section py-10"
   >
     <div class="container-width text-center">
-      <span class="section-badge">{blog.badge}</span>
-
-      <h2 class="section-title text-center">{blog.title}</h2>
+      <SectionHeading
+        badge={blog.badge}
+        title={blog.title}
+        class="section-title text-center"
+      />
 
       <div class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
         {recentPosts.map(({ id, data }, index) => (
@@ -34,6 +37,7 @@ const recentPosts = blogCollection
             id={id}
             data={data}
             index={index}
+            isWide={recentPosts.length % 2 === 1 && index === 0}
           />
         ))}
       </div>

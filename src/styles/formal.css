@@ -3,7 +3,7 @@
 @layer components {
   [data-design="FORMAL"] {
     .skill-label {
-      @apply text-muted-foreground text-[11px] font-semibold tracking-wide uppercase sm:text-xs;
+      @apply text-muted-foreground text-xs font-semibold tracking-wide uppercase;
     }
 
     .skill-value {
@@ -95,15 +95,15 @@
     }
 
     .btn-primary {
-      @apply bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs transition-all disabled:pointer-events-none disabled:opacity-50;
+      @apply bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs transition-all disabled:pointer-events-none disabled:opacity-50 sm:h-9;
     }
 
     .btn-secondary {
-      @apply bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 inline-flex h-9 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs transition-all;
+      @apply bg-background hover:bg-accent hover:text-accent-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-md border px-4 py-2 text-sm font-medium whitespace-nowrap shadow-xs transition-all sm:h-9;
     }
 
     .btn-sm {
-      @apply h-8 gap-1.5 px-3 text-xs;
+      @apply h-11 gap-1.5 px-3 text-xs sm:h-8;
     }
 
     .btn-pill {
@@ -171,6 +171,10 @@
       @apply text-foreground hover:bg-accent inline-flex w-fit items-center justify-center gap-1 rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap transition-colors;
     }
 
+    .project-status {
+      @apply text-foreground font-semibold;
+    }
+
     .chip-link {
       @apply hover:text-accent-foreground;
     }
@@ -192,7 +196,7 @@
     }
 
     .stat-label {
-      @apply text-muted-foreground mt-1 text-[11px] font-semibold tracking-wide uppercase sm:text-xs;
+      @apply text-muted-foreground mt-1 text-xs font-semibold tracking-wide uppercase;
     }
 
     .stat-caption {
@@ -224,7 +228,7 @@
     }
 
     .timeline-badge {
-      @apply bg-primary text-primary-foreground inline-flex w-fit items-center rounded-full px-2 py-0.5 text-[10px] font-medium;
+      @apply bg-primary text-primary-foreground inline-flex w-fit items-center rounded-full px-2 py-0.5 text-xs font-medium;
     }
 
     .field {

@@ -14,11 +14,11 @@ type Props = {
 const { item, isCurrent } = Astro.props
 const { data } = item
 
-const { t } = useI18n(Astro)
+const { t, lang } = useI18n(Astro)
 const experience = t(ui.about.experience)
 
 const formatDate = (date: Date) =>
-  dateFormatter(date, { month: "short", year: "numeric" })
+  dateFormatter(date, lang, { month: "short", year: "numeric" })
 
 const period = `${formatDate(data.startDate)} — ${
   data.endDate ? formatDate(data.endDate) : experience.presentLabel

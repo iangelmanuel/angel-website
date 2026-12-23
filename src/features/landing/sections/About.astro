@@ -4,6 +4,7 @@ import { getRelativeLocaleUrl } from "astro:i18n"
 
 import { LinkIcon } from "lucide-react"
 
+import SectionHeading from "@/components/shared/SectionHeading.astro"
 import EducationItem from "../components/EducationItem.astro"
 import ExperienceItem from "../components/ExperienceItem.astro"
 
@@ -38,9 +39,10 @@ const educationList = educationCollection.sort(
 >
   <!-- Bio -->
   <div class="container-width">
-    <span class="section-badge">{about.badge}</span>
-
-    <h2 class="section-initial-title">{about.title}</h2>
+    <SectionHeading
+      badge={about.badge}
+      title={about.title}
+    />
 
     <div class="body-text mb-8 space-y-3 sm:space-y-4">
       <p>{about.description1}</p>
@@ -50,9 +52,10 @@ const educationList = educationCollection.sort(
 
   <!-- Experience -->
   <div class="container-width pt-14 sm:pt-16">
-    <span class="section-badge">{about.experience.badge}</span>
-
-    <h2 class="section-initial-title">{about.experience.title}</h2>
+    <SectionHeading
+      badge={about.experience.badge}
+      title={about.experience.title}
+    />
 
     <div class="space-y-6">
       {experienceList.map((item) => (
@@ -64,22 +67,41 @@ const educationList = educationCollection.sort(
     </div>
   </div>
 
+  <!-- Skills -->
+  <div class="container-width pt-14 sm:pt-16">
+    <SectionHeading
+      badge={about.skills.badge}
+      title={about.skills.title}
+    />
+
+    <div class="rule-t">
+      {about.skills.list.map(({ label, skills }) => (
+        <div class="rule-b flex items-baseline justify-between gap-6 py-4">
+          <span class="skill-label w-24 shrink-0 sm:w-28">{label}</span>
+          <span class="skill-value text-right">{skills.join(" · ")}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+
   <!-- Education -->
   <div class="container-width pt-14 sm:pt-16">
-    <div class="mb-4">
-      <span class="section-badge">{about.education.badge}</span>
-
-      <div class="flex items-center justify-between">
-        <h2 class="section-initial-title mb-0">{about.education.title}</h2>
-
-        <a
-          href={getRelativeLocaleUrl(lang, routes[design].certificates)}
-          class="text-link inline-flex shrink-0 items-center gap-x-1 pt-1"
-        >
-          {about.education.btnToCertificates}
-          <LinkIcon className="size-3" />
-        </a>
+    <div class="mb-4 flex flex-wrap items-end justify-between gap-x-4">
+      <div>
+        <SectionHeading
+          badge={about.education.badge}
+          title={about.education.title}
+          class="section-initial-title mb-0"
+        />
       </div>
+
+      <a
+        href={getRelativeLocaleUrl(lang, routes[design].certificates)}
+        class="text-link inline-flex min-h-11 shrink-0 items-center gap-x-1 sm:min-h-0"
+      >
+        {about.education.btnToCertificates}
+        <LinkIcon className="size-3" />
+      </a>
     </div>
 
     <div class="relative space-y-6 pl-6">
@@ -90,22 +112,6 @@ const educationList = educationCollection.sort(
           <span class="timeline-dot absolute top-1/2 -left-6 -translate-y-1/2" />
 
           <EducationItem item={item} />
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <!-- Skills -->
-  <div class="container-width pt-14 sm:pt-16">
-    <span class="section-badge">{about.skills.badge}</span>
-
-    <h2 class="section-initial-title">{about.skills.title}</h2>
-
-    <div class="rule-t">
-      {about.skills.list.map(({ label, skills }) => (
-        <div class="rule-b flex items-baseline justify-between gap-6 py-4">
-          <span class="skill-label w-24 shrink-0 sm:w-28">{label}</span>
-          <span class="skill-value text-right">{skills.join(" · ")}</span>
         </div>
       ))}
     </div>

@@ -9,17 +9,19 @@ const { t, lang } = useI18n(Astro)
 const hero = t(ui.hero)
 ---
 
-<section class="compact-section m-0 flex items-center justify-center overflow-hidden py-20 sm:h-screen sm:py-0 sm:pt-24">
-  <div class="container-width z-10 flex flex-col items-center gap-5 text-center sm:gap-8">
+<section class="compact-section m-0 flex items-center justify-center overflow-hidden pt-24 pb-14 sm:min-h-screen sm:pt-28 sm:pb-10">
+  <div class="container-width z-10 flex flex-col items-center gap-8 text-center">
     <div class="relative">
-      <div class="avatar-frame mx-auto size-48 overflow-hidden sm:size-80">
+      <div class="avatar-frame mx-auto size-40 overflow-hidden sm:size-64">
         <img
           src="/img/profile-photo.webp"
-          alt={`${SITE.info.name} profile photo`}
+          alt={`${hero.photoAlt} ${SITE.info.name}`}
+          width={256}
+          height={256}
           class="h-full w-full object-cover"
         />
       </div>
-      <span class="avatar-badge absolute -right-2 -bottom-2 sm:-right-1 sm:bottom-5">
+      <span class="avatar-badge absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap">
         {hero.yearExp}
       </span>
     </div>
@@ -28,7 +30,12 @@ const hero = t(ui.hero)
       <h1 class="hero-name">
         {hero.greeting}
         <span class="hero-name-accent">Angel</span>
-        <span class="animate-wave inline-block">👋</span>
+        <span
+          aria-hidden="true"
+          class="animate-wave inline-block"
+        >
+          👋
+        </span>
       </h1>
 
       <h2 class="hero-role">{hero.title}</h2>
@@ -58,12 +65,12 @@ const hero = t(ui.hero)
         </button>
       </div>
 
-      <div class="flex items-center justify-center gap-5 pt-4">
+      <div class="flex items-center justify-center gap-3 pt-2">
         <a
           href={SITE.social.github.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3"
         >
           <Icon
             name="github"
@@ -75,7 +82,7 @@ const hero = t(ui.hero)
           href={SITE.social.linkedin.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3"
         >
           <Icon
             name="linkedin"
@@ -87,17 +94,17 @@ const hero = t(ui.hero)
           href={SITE.social.x.url}
           target="_blank"
           rel="noopener noreferrer"
-          class="social-link p-2"
+          class="social-link p-3"
         >
           <Icon
             name="x"
             class="h-5 w-5 sm:h-6 sm:w-6"
           />
-          <span class="sr-only">Twitter</span>
+          <span class="sr-only">X</span>
         </a>
         <a
           href={`mailto:${SITE.contact.email}`}
-          class="social-link p-2"
+          class="social-link p-3"
         >
           <Mail className="h-5 w-5 sm:h-6 sm:w-6" />
           <span class="sr-only">Email</span>

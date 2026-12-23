@@ -1,0 +1,24 @@
+---
+import { useI18n } from "@/i18n"
+
+interface Props {
+  badge: string
+  title: string
+  class?: string
+}
+
+const { badge, title, class: className = "section-initial-title" } = Astro.props
+const { design } = useI18n(Astro)
+---
+
+{design === "TERMINAL" ? (
+  <h2 class={className}>
+    <span class="sr-only">{badge}</span>
+    <span aria-hidden="true">{title}</span>
+  </h2>
+) : (
+  <>
+    <span class="section-badge">{badge}</span>
+    <h2 class={className}>{title}</h2>
+  </>
+)}

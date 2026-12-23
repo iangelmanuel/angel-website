@@ -1,19 +1,15 @@
+import type { Lang } from "@/types/i18n"
+
+const LOCALES: Record<Lang, string> = { es: "es-CO", en: "en-US" }
+
+// Las fechas del contenido son días sin hora (medianoche UTC): formatear en otra
+// zona horaria las movería al día anterior.
 export const dateFormatter = (
-  date: string | Date,
-  options?: Intl.DateTimeFormatOptions
-) => {
-  const dateObj = typeof date === "string" ? new Date(date) : date
-  return new Intl.DateTimeFormat(
-    "es-CO",
-    options
-      ? options
-      : {
-          weekday: "long",
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        }
-  ).format(dateObj)
-}
+  date: Date,
+  lang: Lang,
+  options: Intl.DateTimeFormatOptions
+) =>
+  new Intl.DateTimeFormat(LOCALES[lang], {
+    timeZone: "UTC",
+    ...options
+  }).format(date)

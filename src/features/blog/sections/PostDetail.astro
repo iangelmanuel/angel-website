@@ -35,7 +35,7 @@ const blog = t(ui.blog)
 
     <div class="card-meta mb-6 flex items-center gap-1.5">
       <Calendar className="size-3.5" />
-      {dateFormatter(post.data.publishDate, {
+      {dateFormatter(post.data.publishDate, lang, {
         day: "2-digit",
         month: "short",
         year: "numeric"

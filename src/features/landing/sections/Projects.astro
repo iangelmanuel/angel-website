@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content"
 
+import SectionHeading from "@/components/shared/SectionHeading.astro"
 import Project from "../components/Project.astro"
 
 import { ui, useI18n } from "@/i18n"
@@ -26,16 +27,23 @@ const projectsFilteredByDate = projectsCollection.sort((a, b) => {
   class="compact-section projects-band py-10"
 >
   <div class="container-width text-center">
-    <span class="section-badge">{projects.badge}</span>
-
-    <h2 class="section-title text-center">{projects.title}</h2>
+    <SectionHeading
+      badge={projects.badge}
+      title={projects.title}
+      class="section-title text-center"
+    />
 
     <div class="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-      {projectsFilteredByDate.map(({ id, data }, index) => (
+      {projectsFilteredByDate.map(({ id, data }, index, list) => (
         <Project
           id={id}
           data={data}
           index={index}
+          isLead={index === 0}
+          isWide={
+            // La primera abre a todo el ancho; la última, si quedaría sola
+            index === 0 || (index === list.length - 1 && index % 2 === 1)
+          }
         />
       ))}
     </div>

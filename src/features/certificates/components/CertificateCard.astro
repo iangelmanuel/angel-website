@@ -14,7 +14,7 @@ type Props = {
 
 const { cert, index } = Astro.props
 
-const { t, design } = useI18n(Astro)
+const { t, lang, design } = useI18n(Astro)
 const certificates = t(ui.certificates)
 
 const slug = cert.id.split("/").pop()
@@ -57,7 +57,7 @@ const accent = getCardAccent(index)
       <div class="card-meta flex items-center gap-1">
         <Calendar className="size-3" />
         <span>
-          {dateFormatter(cert.data.issueDate!, {
+          {dateFormatter(cert.data.issueDate!, lang, {
             year: "numeric",
             month: "short",
             day: "numeric"

@@ -17,7 +17,7 @@ const education = t(ui.about.education)
 ---
 
 <article class="surface-card p-4 sm:p-5">
-  <div class="flex items-center justify-between gap-4">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
     <div class="flex min-w-0 items-center gap-3">
       <Image
         src={data.logo}
@@ -29,12 +29,12 @@ const education = t(ui.about.education)
       />
 
       <div class="min-w-0">
-        <h3 class="card-title truncate">{data.academy}</h3>
-        <p class="card-text truncate">{data.degree}</p>
+        <h3 class="card-title">{data.academy}</h3>
+        <p class="card-text">{data.degree}</p>
       </div>
     </div>
 
-    <div class="flex shrink-0 flex-col items-end gap-1.5">
+    <div class="flex shrink-0 items-center gap-3 pl-13 sm:flex-col sm:items-end sm:gap-1.5 sm:pl-0">
       <span class="chip">{data.year}</span>
       <span class="card-meta whitespace-nowrap">
         {data.courses.length} {education.coursesLabel}

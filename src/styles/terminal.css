@@ -3,7 +3,7 @@
 @layer components {
   [data-design="TERMINAL"] {
     .skill-label {
-      @apply text-dim text-[11px] font-semibold tracking-wide uppercase sm:text-xs;
+      @apply text-dim text-xs font-semibold tracking-wide uppercase;
     }
 
     .skill-value {
@@ -27,7 +27,7 @@
     }
 
     .nav-link::before {
-      content: "$ ";
+      content: "$ " / "";
       @apply text-green;
     }
 
@@ -40,7 +40,7 @@
     }
 
     .lang-code {
-      @apply text-[11px] font-bold uppercase sm:text-xs;
+      @apply text-xs font-bold uppercase;
     }
 
     .menu-panel {
@@ -52,12 +52,12 @@
     }
 
     .menu-item::before {
-      content: "$ ";
+      content: "$ " / "";
       @apply text-green;
     }
 
     .section-badge {
-      @apply border-accent text-accent mb-3 inline-flex w-fit items-center border px-2 py-0.5 text-[10.5px] font-bold tracking-[0.08em] uppercase;
+      @apply border-accent text-accent mb-3 inline-flex w-fit items-center border px-2 py-0.5 text-xs font-bold tracking-[0.08em] uppercase;
     }
 
     .section-initial-title {
@@ -75,7 +75,7 @@
     .section-initial-title::before,
     .section-title::before,
     .page-title::before {
-      content: "$ ";
+      content: "$ " / "";
       @apply text-green;
     }
 
@@ -113,15 +113,15 @@
     }
 
     .btn-primary {
-      @apply bg-accent text-background border-accent inline-flex cursor-pointer items-center justify-center gap-2 border px-4 py-2.5 text-[13px] font-bold whitespace-nowrap transition-opacity hover:opacity-85 disabled:pointer-events-none disabled:opacity-50;
+      @apply bg-accent text-background border-accent inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border px-4 py-2.5 text-[13px] font-bold whitespace-nowrap transition-opacity hover:opacity-85 disabled:pointer-events-none disabled:opacity-50;
     }
 
     .btn-secondary {
-      @apply border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground inline-flex cursor-pointer items-center justify-center gap-2 border bg-transparent px-4 py-2.5 text-[13px] font-bold whitespace-nowrap transition-colors;
+      @apply border-border text-muted-foreground hover:border-muted-foreground hover:text-foreground inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 border bg-transparent px-4 py-2.5 text-[13px] font-bold whitespace-nowrap transition-colors;
     }
 
     .btn-sm {
-      @apply gap-1.5 px-3 py-2 text-xs;
+      @apply gap-1.5 px-3 py-2 text-xs sm:min-h-9;
     }
 
     .social-link {
@@ -169,7 +169,12 @@
     }
 
     .chip {
-      @apply border-border-soft text-dim inline-flex max-w-full items-center border px-2 py-0.5 text-[10.5px];
+      @apply border-border-soft text-dim inline-flex max-w-full items-center border px-2 py-0.5 text-xs;
+    }
+
+    .project-status {
+      @apply font-bold;
+      color: var(--card-color, var(--accent));
     }
 
     .chip-link {
@@ -230,7 +235,7 @@
     }
 
     .win-card-bar {
-      @apply border-border bg-surface-strong text-dim flex items-center justify-between gap-2 border-b px-3.5 py-2.5 text-[11px];
+      @apply border-border bg-surface-strong text-dim flex items-center justify-between gap-2 border-b px-3.5 py-2.5 text-xs;
     }
 
     .win-card-path {
@@ -272,7 +277,7 @@
     }
 
     .stat-label {
-      @apply text-dim mt-1 text-[11px] font-semibold tracking-wide uppercase sm:text-xs;
+      @apply text-dim mt-1 text-xs font-semibold tracking-wide uppercase;
     }
 
     .stat-caption {
@@ -301,11 +306,11 @@
     }
 
     .timeline-meta {
-      @apply text-dim text-[11px] sm:text-xs;
+      @apply text-dim text-xs;
     }
 
     .timeline-badge {
-      @apply border-accent text-accent inline-flex w-fit items-center border px-1.5 py-0.5 text-[10px] font-bold tracking-[0.06em] uppercase;
+      @apply border-accent text-accent inline-flex w-fit items-center border px-1.5 py-0.5 text-xs font-bold tracking-[0.06em] uppercase;
     }
 
     .form-shell {
@@ -315,7 +320,7 @@
     }
 
     .form-shell-bar {
-      @apply border-border text-dim flex items-center gap-2 border-b px-3.5 py-2.5 text-[11.5px];
+      @apply border-border text-dim flex items-center gap-2 border-b px-3.5 py-2.5 text-xs;
     }
 
     .form-shell-dot {
@@ -351,7 +356,7 @@
     }
 
     .field-label::before {
-      content: "$ ";
+      content: "$ " / "";
       @apply text-accent;
     }
 
@@ -389,7 +394,7 @@
     }
 
     .prose-content :where(h5) {
-      @apply text-dim mt-6 mb-2 text-[11px] font-bold tracking-[0.08em] uppercase sm:text-xs;
+      @apply text-dim mt-6 mb-2 text-xs font-bold tracking-[0.08em] uppercase;
     }
 
     .prose-content :where(h2, h3, h4, h5) a.heading-anchor {
@@ -481,7 +486,7 @@
     }
 
     .prose-content :where(th) {
-      @apply bg-accent/15 text-foreground text-[11px] font-bold tracking-[0.06em] uppercase sm:text-xs;
+      @apply bg-accent/15 text-foreground text-xs font-bold tracking-[0.06em] uppercase;
     }
 
     .prose-content :where(tbody tr:nth-child(even)) {

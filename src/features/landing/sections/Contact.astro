@@ -1,6 +1,7 @@
 ---
 import { Mail, MapPin, Phone } from "lucide-react"
 
+import SectionHeading from "@/components/shared/SectionHeading.astro"
 import { ContactForm } from "../components/ContactForm"
 
 import { ui, useI18n } from "@/i18n"
@@ -15,9 +16,11 @@ const contact = t(ui.contact)
   class="compact-section"
 >
   <div class="container-width mx-auto max-w-xl text-center">
-    <span class="section-badge">{contact.badge}</span>
-
-    <h2 class="section-title mb-3">{contact.title}</h2>
+    <SectionHeading
+      badge={contact.badge}
+      title={contact.title}
+      class="section-title mb-3"
+    />
 
     <p class="body-text mx-auto mb-10 max-w-sm">{contact.lede}</p>
 
@@ -43,7 +46,7 @@ const contact = t(ui.contact)
     <div class="rule-t mt-12 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 pt-8">
       <a
         href={`mailto:${SITE.contact.email}`}
-        class="contact-link"
+        class="contact-link min-h-11 sm:min-h-0"
       >
         <Mail className="size-3.5" />
         {SITE.contact.email}
@@ -53,7 +56,7 @@ const contact = t(ui.contact)
 
       <a
         href={`tel:${SITE.contact.whatsapp()}`}
-        class="contact-link"
+        class="contact-link min-h-11 sm:min-h-0"
       >
         <Phone className="size-3.5" />
         {SITE.contact.phoneDisplay()}

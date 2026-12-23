@@ -282,7 +282,7 @@ export const SITE = {
       en: "Angel De La Torre — Full Stack Developer"
     },
     description: {
-      es: "Desarrollador Full Stack y de Teléfonos con sede en Barranquilla, Colombia. Construyo experiencias digitales excepcionales que son rápidas, accesibles, visualmente atractivas y responsivas.",
+      es: "Desarrollador Full Stack y Móvil con sede en Barranquilla, Colombia. Construyo experiencias digitales excepcionales que son rápidas, accesibles, visualmente atractivas y responsivas.",
       en: "Full Stack and Mobile Developer based in Barranquilla, Colombia. I build exceptional digital experiences that are fast, accessible, visually appealing, and responsive."
     },
     keywords: [

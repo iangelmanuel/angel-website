@@ -1,6 +1,6 @@
 {
   "name": "angel-website",
-  "version": "1.10.2",
+  "version": "1.11.0",
   "private": true,
   "description": "Portafolio personal de Angel De La Torre. Sitio bilingüe (ES/EN) construido con Astro, React y Tailwind CSS, con dos diseños intercambiables según la ruta: terminal/pixel-art en / y una presentación formal en /formal.",
   "license": "MIT",
@@ -48,20 +48,20 @@
     "prettier:check": "prettier . --check"
   },
   "dependencies": {
-    "@astrojs/react": "7.1.10",
-    "@astrojs/vercel": "12.0.1",
+    "@astrojs/react": "7.1.11",
+    "@astrojs/vercel": "12.0.3",
     "@tailwindcss/vite": "4.3.5",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "astro": "7.5.0",
+    "astro": "7.5.3",
     "astro-icon": "1.2.0",
     "gsap": "3.15.1",
-    "lucide-react": "1.89.0",
+    "lucide-react": "1.94.0",
     "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-hook-form": "7.93.0",
-    "resend": "6.43.1",
+    "react-hook-form": "7.94.0",
+    "resend": "6.50.1",
     "sharp": "0.35.6",
     "sonner": "2.0.8",
     "tailwindcss": "4.3.5"
@@ -69,12 +69,12 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@eslint/js": "10.0.1",
-    "eslint": "10.16.0",
+    "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "prettier-plugin-astro": "1.1.2",
     "prettier-plugin-tailwindcss": "0.8.1",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.77.0"
   }
 }

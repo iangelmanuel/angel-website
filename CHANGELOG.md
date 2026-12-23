@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.0] — 2026-12-22
+
+Formulario de contacto corregido, mejoras de accesibilidad y presentación, y dependencias actualizadas.
+
+### Added
+
+- Variable de entorno `CONTACT_FROM_EMAIL`: remitente del formulario, de un dominio verificado en Resend. Sin ella se usa `onboarding@resend.dev`, que solo entrega al correo dueño de la cuenta.
+- `SectionHeading.astro`: encabezado de sección compartido; en TERMINAL el lector de pantalla recibe el nombre de la sección en lugar del comando.
+- Estado de los proyectos en su tarjeta (en desarrollo, beta…) y Rust y wgpu en las habilidades.
+
+### Changed
+
+- El proyecto más reciente abre la cuadrícula a todo el ancho, y también el último si quedaría solo.
+- Descripciones de proyectos y del blog más cortas, y textos del hero revisados (ES/EN).
+- Áreas táctiles más grandes en móvil, mayor contraste del texto tenue y tamaño mínimo de 12px.
+- **Dependencias** a su última versión exacta: Astro 7.5.3, `@astrojs/react` 7.1.11,
+  `@astrojs/vercel` 12.0.3, `@types/react` 19.3.4, lucide-react 1.94.0,
+  react-hook-form 7.94.0, resend 6.50.1, ESLint 10.17.0, Prettier 3.10.3 y
+  typescript-eslint 8.77.0. Dependencias transitivas renovadas en el lockfile.
+
+### Fixed
+
+- El formulario enviaba con un remitente que Resend no acepta; ahora usa `replyTo` para responder al visitante, escapa el HTML del mensaje y conserva lo escrito si el envío falla.
+- Las fechas se muestran en el idioma activo y ya no se corren al día anterior.
+- El menú móvil se puede usar con teclado: foco, `Escape` y `aria-expanded`.
+- Las animaciones de saludo y desplazamiento respetan `prefers-reduced-motion`.
+- `tesoro copy.yml` renombrado a `tesoro.yml` en los proyectos en inglés.
+
+### Notes
+
+- TypeScript se mantiene en 6.0.3: `@astrojs/check` y `typescript-eslint` aún no admiten TypeScript 7.
+- `packageManager` se mantiene en pnpm 12.18.0; hay disponible la 12.30.1.
+
 ## [1.10.2] — 2026-12-11
 
 Hojas de vida descargables revisadas y dependencias actualizadas.

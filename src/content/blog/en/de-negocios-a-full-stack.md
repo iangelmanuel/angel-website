@@ -1,6 +1,6 @@
 ---
 title: "From studying business to becoming a Full Stack developer"
-description: "How I ended up combining my degree in International Business and Finance with my passion for software development, automation, and artificial intelligence."
+description: "How I combined International Business and Finance with software development and AI."
 publishDate: 2026-09-16
 image: "../../assets/blog/de-negocios-a-full-stack/front-page.webp"
 tags:

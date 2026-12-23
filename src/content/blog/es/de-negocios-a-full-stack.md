@@ -1,6 +1,6 @@
 ---
 title: "De estudiar negocios a convertirme en desarrollador Full Stack"
-description: "Cómo terminé combinando mi formación en Negocios y Finanzas Internacionales con mi pasión por el desarrollo de software, la automatización y la inteligencia artificial."
+description: "Cómo combiné Negocios y Finanzas Internacionales con el desarrollo de software y la IA."
 publishDate: 2026-09-16
 image: "../../assets/blog/de-negocios-a-full-stack/front-page.webp"
 tags:

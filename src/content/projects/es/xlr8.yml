@@ -1,5 +1,5 @@
 title: "xlr8"
-description: "Terminal todo en uno ultrarrápida acelerada por GPU, escrita en Rust y wgpu. Diseñada para el desarrollo diario y flujos con IA, incluye bloques de comandos, explorador de archivos, visor de código y diffs, navegador local integrado y estadísticas de uso de IA."
+description: "Terminal acelerada por GPU, escrita en Rust. Incluye explorador de archivos, visor de diffs, navegador local y estadísticas de uso de IA."
 publishDate: 2026-11-29
 technologies:
   - Rust

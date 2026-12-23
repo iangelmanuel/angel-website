@@ -1,5 +1,5 @@
 title: "Tesoro"
-description: "Web application for managing personal and business finances. It allows users to organize their money, track expenses and income, and generate visual reports for a better understanding of their financial situation."
+description: "Personal and business finances: track income and expenses, and generate visual reports."
 publishDate: 2026-10-29
 technologies:
   - Next.js

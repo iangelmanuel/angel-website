@@ -1,5 +1,5 @@
 title: "xlr8"
-description: "Blazing-fast, GPU-accelerated all-in-one terminal written in Rust and wgpu. Built for daily dev and AI workflows with command blocks, a file explorer, code and diff viewer, built-in localhost browser, session persistence, and AI usage stats."
+description: "GPU-accelerated terminal written in Rust. Includes a file explorer, diff viewer, localhost browser, and AI usage stats."
 publishDate: 2026-11-29
 technologies:
   - Rust

@@ -1,5 +1,5 @@
 title: "May-O (Experimental)"
-description: "Your AI assistant, just one word away. Ask it questions, ask it to do things, or simply talk to it. May-O brings together the AI models you already know, free to get started, in a chat that also listens and talks to you."
+description: "AI assistant that brings several models into one chat that also listens and talks. Free to get started."
 publishDate: 2026-09-19
 technologies:
   - Next.js

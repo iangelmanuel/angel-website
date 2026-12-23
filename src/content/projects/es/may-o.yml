@@ -1,5 +1,5 @@
 title: "May-O (Experimental)"
-description: "Tu asistente de IA, a una palabra donde puedes preguntarle, pedirle cosas o simplemente hablarle. May-O reúne los modelos de IA que ya conoces, gratis para empezar, en un chat que también te escucha y te habla."
+description: "Asistente de IA que reúne varios modelos en un chat que también escucha y habla. Gratis para empezar."
 publishDate: 2026-09-19
 technologies:
   - Next.js

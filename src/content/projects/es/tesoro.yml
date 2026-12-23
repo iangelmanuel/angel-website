@@ -1,10 +1,10 @@
 title: "Tesoro"
-description: "Aplicación web para la gestión de finanzas personales y empresariales. Permite a los usuarios organizar su dinero, realizar un seguimiento de gastos e ingresos, y generar informes visuales para una mejor comprensión de su situación financiera."
+description: "Finanzas personales y empresariales: registra ingresos y gastos, y genera informes visuales."
 publishDate: 2026-10-29
 technologies:
   - Next.js
   - React
-  - Superbase
+  - Supabase
   - TypeScript
   - Tailwind CSS
   - Shadcn UI

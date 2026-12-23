@@ -1,10 +1,10 @@
 {
   "name": "angel-website",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "private": true,
   "description": "Portafolio personal de Angel De La Torre. Sitio bilingüe (ES/EN) construido con Astro, React y Tailwind CSS, con dos diseños intercambiables según la ruta: terminal/pixel-art en / y una presentación formal en /formal.",
   "license": "MIT",
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.30.1",
   "homepage": "https://angel-website-pi.vercel.app",
   "keywords": [
     "portfolio",
@@ -33,7 +33,7 @@
   "type": "module",
   "engines": {
     "node": ">=26.13.0",
-    "pnpm": ">=12.18.0"
+    "pnpm": ">=12.30.1"
   },
   "scripts": {
     "dev": "astro dev",

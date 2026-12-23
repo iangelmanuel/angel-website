@@ -59,7 +59,7 @@ un valor de `SITE`) exige un build, no una llamada a una API.
 Requisitos:
 
 - **Node.js** ≥ 24.19.0
-- **pnpm** ≥ 11.17.0 (el repo fija `pnpm@11.24.0` vía `packageManager`)
+- **pnpm** ≥ 12.30.1 (el repo fija `pnpm@12.30.1` vía `packageManager`)
 
 ```bash
 git clone https://github.com/iangelmanuel/angel-website.git

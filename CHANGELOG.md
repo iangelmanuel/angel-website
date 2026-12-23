@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.11.1] — 2026-12-22
+
+### Changed
+
+- **pnpm 12.30.1** como `packageManager` y versión mínima en `engines`; antes 12.18.0. README actualizado.
+
 ## [1.11.0] — 2026-12-22
 
 Formulario de contacto corregido, mejoras de accesibilidad y presentación, y dependencias actualizadas.

@@ -178,8 +178,8 @@ export const ui = {
     submit: {
       label: { es: "Enviar mensaje", en: "Send message" },
       errorMessage: {
-        es: "Error al enviar el mensaje.",
-        en: "Error sending message."
+        es: "No se pudo enviar tu mensaje. Lo que escribiste sigue aquí: inténtalo de nuevo o escríbeme a",
+        en: "Your message couldn't be sent. What you wrote is still here: try again or email me at"
       }
     },
 
@@ -214,6 +214,7 @@ export const ui = {
             es: "Por favor, ingresa un correo electrónico válido",
             en: "Please enter a valid email address"
           }
+      pendingLabel: { es: "Enviando…", en: "Sending…" },
         }
       },
       subject: {

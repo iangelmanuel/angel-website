@@ -1,9 +1,22 @@
+const escapeHTML = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+
 export const contactEmailHTML = (
-  name: string,
-  email: string,
-  subject: string,
-  message: string
+  rawName: string,
+  rawEmail: string,
+  rawSubject: string,
+  rawMessage: string
 ) => {
+  const name = escapeHTML(rawName)
+  const email = escapeHTML(rawEmail)
+  const subject = escapeHTML(rawSubject)
+  const message = escapeHTML(rawMessage).replace(/\n/g, "<br />")
+
   return `
         <!doctype html>
         <html lang="es">

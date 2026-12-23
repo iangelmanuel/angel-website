@@ -64,7 +64,7 @@ Requisitos:
 ```bash
 git clone https://github.com/iangelmanuel/angel-website.git
 cd angel-website
-cp .env.template .env   # añade tu RESEND_API_KEY
+cp .env.template .env   # añade RESEND_API_KEY y CONTACT_FROM_EMAIL
 pnpm install
 pnpm dev
 ```

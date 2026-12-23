@@ -1,5 +1,5 @@
 import { actions } from "astro:actions"
-import { useTransition } from "react"
+import { useState, useTransition } from "react"
 
 import { useForm } from "react-hook-form"
 import { toast } from "sonner"
@@ -17,6 +17,7 @@ type Params = {
 
 export function useContactForm({ contact, lang }: Params) {
   const [isPending, startTransition] = useTransition()
+  const [hasFailed, setHasFailed] = useState(false)
 
   const {
     register,
@@ -28,24 +29,24 @@ export function useContactForm({ contact, lang }: Params) {
   const rules = contactFormRules(contact.validation)
 
   const onSubmit = handleSubmit((formData) => {
+    setHasFailed(false)
+
     startTransition(async () => {
-      const { data, error } = await actions.sendContactEmail(formData)
+      try {
+        const { data, error } = await actions.sendContactEmail(formData)
 
-      if (error) {
-        toast.error(contact.submit.errorMessage)
-        return
-      }
+        if (error || !data.ok) {
+          setHasFailed(true)
+          return
+        }
 
-      const { ok, message } = data
-
-      if (ok) {
-        toast.success(message[lang])
+        toast.success(data.message[lang])
         reset()
-      } else {
-        toast.error(message[lang])
+      } catch {
+        setHasFailed(true)
       }
     })
   })
 
-  return { register, errors, isPending, onSubmit, rules }
+  return { register, errors, isPending, hasFailed, onSubmit, rules }
 }

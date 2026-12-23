@@ -7,6 +7,10 @@ import { contactEmailHTML } from "../libs/contact-email-html"
 
 import { ui } from "@/i18n/ui"
 
+// Resend solo acepta remitentes de un dominio verificado. Sin uno, su dirección
+// de pruebas entrega únicamente al correo dueño de la cuenta de Resend.
+const FROM_EMAIL = import.meta.env.CONTACT_FROM_EMAIL || "onboarding@resend.dev"
+
 export const sendContactEmail = defineAction({
   input: z.object({
     name: z.string().min(2).max(100),
@@ -25,13 +29,16 @@ export const sendContactEmail = defineAction({
       }
 
       const response = await resend.emails.send({
-        from: `${SITE.info.name} <${SITE.contact.email}>`,
+        from: `${SITE.info.name} <${FROM_EMAIL}>`,
         to: SITE.contact.email,
+        replyTo: email,
         subject,
         html: contactEmailHTML(name, email, subject, message)
       })
 
       if (response.error) {
+        console.error("[contact] Resend:", response.error.message)
+
         return {
           ok: false,
           message: ui.actions.contactForm.error
@@ -42,7 +49,9 @@ export const sendContactEmail = defineAction({
         ok: true,
         message: ui.actions.contactForm.success
       }
-    } catch {
+    } catch (error) {
+      console.error("[contact]", error)
+
       return {
         ok: false,
         message: ui.actions.contactForm.error

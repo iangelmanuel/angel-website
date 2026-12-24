@@ -128,6 +128,13 @@ export const SITE = {
       icon: "youtube",
       color: "#FF0033"
     },
+    twitch: {
+      label: "Twitch",
+      handle: "@iangeldm",
+      url: "https://www.twitch.tv/iangeldm",
+      icon: "twitch",
+      color: "#9146FF"
+    },
     discord: {
       label: "Discord",
       handle: "Friends Developers",

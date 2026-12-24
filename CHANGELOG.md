@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Canal de Twitch en `/links` y en los datos estructurados (`sameAs`).
+
+### Changed
+
+- Usuario `iangeldm` en los enlaces a redes y en los CV descargables.
+
 ## [1.11.1] — 2026-12-22
 
 ### Changed

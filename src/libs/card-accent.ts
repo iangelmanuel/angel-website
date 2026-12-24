@@ -1,7 +1,6 @@
 const CARD_ACCENTS = [
   "gray",
   "green",
-  "blue",
   "violet",
   "cyan",
   "green",

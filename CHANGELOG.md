@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- El color principal del diseño TERMINAL pasa de azul a morado (`#b49cff`), y el botón «abrir» de todos los proyectos lo usa.
 - README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
 - CI con las acciones fijadas por SHA; plantillas de issues y de PR.
 - Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.

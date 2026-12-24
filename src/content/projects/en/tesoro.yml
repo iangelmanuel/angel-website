@@ -13,5 +13,6 @@ githubUrl:
   isPrivate: false
 liveUrl: "https://tesoro-app-eosin.vercel.app"
 image: "../../assets/projects/tesoro-app-project.webp"
+color: "#54dfb0"
 featured: true
 status: "completed"

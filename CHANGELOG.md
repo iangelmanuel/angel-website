@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - Proyecto SignalFrame en la sección Proyectos, en español e inglés.
+- Cada proyecto tiene su color (`color`): tiñe su tarjeta y el borde al pasar el cursor, en los dos diseños.
 - Canal de Twitch en `/links` y en los datos estructurados (`sameAs`).
 
 ### Changed

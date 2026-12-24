@@ -12,5 +12,6 @@ githubUrl:
   isPrivate: false
 liveUrl: "https://may-o.vercel.app"
 image: "../../assets/projects/may-o-project.webp"
+color: "#5b6ee0"
 featured: true
 status: "completed"

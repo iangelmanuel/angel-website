@@ -11,5 +11,6 @@ githubUrl:
   isPrivate: true
 liveUrl: "https://verlun.com"
 image: "../../assets/projects/verlun-studio-project.webp"
+color: "#567cdf"
 featured: true
 status: "completed"

@@ -24,5 +24,6 @@ githubUrl:
   isPrivate: true
 liveUrl: "https://solaris-crm.vercel.app"
 image: "../../assets/projects/solis-crm-project.webp"
+color: "#2ba3e0"
 featured: true
 status: "beta"

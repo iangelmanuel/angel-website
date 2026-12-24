@@ -174,7 +174,12 @@
 
     .project-status {
       @apply font-bold;
-      color: var(--card-color, var(--accent));
+      /* Mezclado con el texto, para que se lea en claro y en oscuro. */
+      color: color-mix(
+        in oklab,
+        var(--card-color, var(--accent)) 60%,
+        var(--foreground)
+      );
     }
 
     .chip-link {

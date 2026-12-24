@@ -11,5 +11,6 @@ githubUrl:
   isPrivate: false
 liveUrl: "https://angel-library.vercel.app"
 image: "../../assets/projects/angel-library-project.webp"
+color: "#b79bff"
 featured: true
 status: "completed"

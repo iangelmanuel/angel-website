@@ -13,5 +13,6 @@ githubUrl:
   isPrivate: false
 liveUrl: "https://signal-frame-live.vercel.app"
 image: "../../assets/projects/signalframe-project.webp"
+color: "#e50b16"
 featured: true
 status: "in-progress"

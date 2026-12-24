@@ -13,5 +13,6 @@ githubUrl:
   isPrivate: false
 liveUrl: "https://xlr8-terminal-website.vercel.app"
 image: "../../assets/projects/xlr8-project.webp"
+color: "#519afd"
 featured: true
 status: "in-progress"

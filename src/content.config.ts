@@ -54,6 +54,8 @@ const projects = defineCollection({
       }),
       liveUrl: z.url(),
       image: image(),
+      /** Brand color of the project: tints its card, border on hover included. */
+      color: z.string().regex(/^#[0-9a-f]{6}$/i),
       featured: z.boolean().default(false),
       status: z
         .enum(["completed", "in-progress", "planned", "paused", "beta"])

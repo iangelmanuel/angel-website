@@ -3,7 +3,17 @@ import tseslint from "typescript-eslint"
 import jseslint from "@eslint/js"
 
 export default [
-  { ignores: ["dist/**", ".astro/**", ".vercel/**", "node_modules/**"] },
+  {
+    ignores: [
+      "dist/**",
+      ".astro/**",
+      ".vercel/**",
+      "node_modules/**",
+      ".claude/**",
+      ".agents/**",
+      ".impeccable/**"
+    ]
+  },
   jseslint.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

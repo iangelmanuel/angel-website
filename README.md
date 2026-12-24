@@ -1,122 +1,125 @@
 <div align="center">
 
-<img src="./public/img/angel-website.webp" width="850" alt="Captura del hero en el diseño TERMINAL: foto de perfil, presentación y accesos a proyectos y CV" />
+<img src="public/img/logo.webp" width="112" height="112" alt="Angel DM logo">
 
-### Portafolio bilingüe (ES/EN) con dos diseños intercambiables desde la misma URL
+# Angel DM
 
+### Bilingual portfolio (ES/EN) with two designs you can switch from the same URL
+
+[![CI](https://github.com/iangeldm/angel-website/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iangeldm/angel-website/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-1.11.1-10B981)](CHANGELOG.md)
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://reactjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://greensock.com/gsap/)
-[![Licencia MIT](https://img.shields.io/badge/c%C3%B3digo-MIT-000000)](LICENSE)
+[![GSAP](https://img.shields.io/badge/GSAP-3-88CE02?logo=greensock&logoColor=white)](https://gsap.com/)
+[![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-**[Ver demo](https://angel-website-pi.vercel.app)**&nbsp;•&nbsp;**[Changelog](CHANGELOG.md)**&nbsp;•&nbsp;**[Guía de contribución](CONTRIBUTING.md)**
+[**Visit the site**](https://angel-website-pi.vercel.app) &nbsp;•&nbsp;
+[**Getting started**](#getting-started) &nbsp;•&nbsp;
+[**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
+[**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
+[**Support**](#support-the-project)
+
+[<img src="public/img/angel-website.webp" width="880" alt="Hero in the TERMINAL design: profile photo, introduction and links to the projects and the CV">](https://angel-website-pi.vercel.app)
 
 </div>
 
 ---
 
-## Qué es
+## What it is
 
-Es el sitio personal de Angel De La Torre: presenta quién es, qué proyectos ha
-construido y cómo contactarlo, en español e inglés. No es una plantilla
-genérica de portafolio ni un CMS — cada dato de negocio, proyecto y
-certificado vive en el propio repositorio y se resuelve en build time, sin
-backend propio salvo el envío del formulario de contacto.
+The personal site of Angel De La Torre: who he is, what he has built and how to
+contact him, in Spanish and English. Every project, certificate and piece of
+business data lives in the repository and is resolved at build time.
 
-- **Dos diseños sobre el mismo HTML**: `src/libs/design.ts` decide entre
-  TERMINAL (`/`, pixel-art) y FORMAL (`/formal`, clásico) según la ruta;
-  `<html data-design>` conmuta el skin.
-- **Una sola fuente de traducciones**: `src/i18n/ui.ts` guarda cada texto una
-  vez, anidado por `{ es, en }` y/o `{ TERMINAL, FORMAL }`, resuelto por un
-  único `translate()` recursivo.
-- **Un único objeto de configuración**: `src/config/site.ts` (`SITE`)
-  concentra contacto, redes, servicios, FAQ y todos los valores por defecto de
-  SEO.
-- **Contenido versionado, no editado en un panel**: proyectos y certificados
-  son Content Collections (`src/content/projects/{es,en}/*.md`,
-  `src/content/certificates/{es,en}/*.yml`).
+- **Two designs over the same HTML**: `src/libs/design.ts` picks TERMINAL (`/`, pixel art) or FORMAL (`/formal`, classic) from the route.
+- **One source of translations**: `src/i18n/ui.ts` holds each text once, by language and by design.
+- **One configuration object**: `src/config/site.ts` (`SITE`) has contact, social links, services, FAQ and SEO.
+- **Content under version control**: projects and certificates are Content Collections.
 
 ## Stack
 
-Construido con [Astro](https://astro.build/) en modo `output: "static"`, con
-[React](https://reactjs.org/) solo en las islas que necesitan estado (el
-formulario de contacto, los toggles de tema/idioma/diseño) y
-[TypeScript](https://www.typescriptlang.org/) en todo el proyecto. Los
-estilos son [Tailwind CSS](https://tailwindcss.com/) vía `@tailwindcss/vite`,
-las animaciones usan [GSAP](https://greensock.com/gsap/), el formulario se
-valida con [react-hook-form](https://react-hook-form.com/) y envía los correos
-con [Resend](https://resend.com/) desde una Astro Action, y las imágenes se
-optimizan en build con [Sharp](https://sharp.pixelplumbing.com/). La decisión
-que define el proyecto: cero backend propio — todo el sitio se genera
-estático y se despliega en [Vercel](https://vercel.com/) con
-`@astrojs/vercel`, así que cualquier dato nuevo (un proyecto, una traducción,
-un valor de `SITE`) exige un build, no una llamada a una API.
+[Astro](https://astro.build/) with static output, [React](https://react.dev/) only in
+the islands that need state and [TypeScript](https://www.typescriptlang.org/) in
+the whole project. [Tailwind CSS](https://tailwindcss.com/) does the styling and
+[GSAP](https://gsap.com/) the animation. The contact form is validated with
+React Hook Form and sends the emails with [Resend](https://resend.com/) from an
+Astro Action.
 
-## Empezar
+## Getting started
 
-Requisitos:
+Requirements:
 
-- **Node.js** ≥ 24.19.0
-- **pnpm** ≥ 12.30.1 (el repo fija `pnpm@12.30.1` vía `packageManager`)
+- **Node.js** 26.13.0 or later (the version is in `.nvmrc`)
+- **pnpm** 12.30.1 (set in `packageManager`; don't use npm or yarn)
 
 ```bash
 git clone https://github.com/iangeldm/angel-website.git
 cd angel-website
-cp .env.template .env   # añade RESEND_API_KEY y CONTACT_FROM_EMAIL
 pnpm install
+cp .env.template .env
 pnpm dev
 ```
 
-El sitio queda disponible en `http://localhost:4321`.
+| Command               | What it does                                  |
+| --------------------- | --------------------------------------------- |
+| `pnpm dev`            | Development server on `http://localhost:4321` |
+| `pnpm build`          | Production build                              |
+| `pnpm preview`        | Serve the production build locally            |
+| `pnpm start`          | Serve the production build                    |
+| `pnpm check`          | Type check                                    |
+| `pnpm sync`           | Regenerate Astro's types                      |
+| `pnpm eslint`         | Lint                                          |
+| `pnpm prettier`       | Format the code                               |
+| `pnpm prettier:check` | Check the formatting without writing          |
 
-| Comando               | Qué hace                                  |
-| --------------------- | ----------------------------------------- |
-| `pnpm dev`            | Servidor de desarrollo                    |
-| `pnpm build`          | Build de producción (estático) en `dist/` |
-| `pnpm preview`        | Sirve el build de producción localmente   |
-| `pnpm check`          | `astro check`: tipos y archivos `.astro`  |
-| `pnpm sync`           | Sincroniza los tipos generados de Astro   |
-| `pnpm eslint`         | Lint sobre todo el proyecto               |
-| `pnpm prettier`       | Formatea el código                        |
-| `pnpm prettier:check` | Verifica el formateo sin escribir         |
+## Add a project
 
-CI (`.github/workflows/ci.yml`) corre `check`, `eslint` y `prettier:check` en
-paralelo, y un build, en cada push/PR a `main`.
-
-## Añadir un proyecto
-
-La tarea que más se repite en este repo: documentar un proyecto nuevo. Crea un
-archivo por idioma con la misma imagen y el mismo esquema
+Create one file per language with the same image and the same schema
 (`src/content.config.ts`):
 
 ```yaml
-# src/content/projects/es/mi-proyecto.md
+# src/content/projects/es/my-project.md
 ---
-title: "Mi Proyecto"
-description: "Qué resuelve, en una frase."
+title: "My Project"
+description: "What it solves, in one sentence."
 publishDate: 2026-09-07
 technologies: ["Astro", "TypeScript"]
-githubUrl: { url: "https://github.com/iangeldm/mi-proyecto", isPrivate: false }
-liveUrl: "https://mi-proyecto.vercel.app"
-image: "../../assets/projects/mi-proyecto.webp"
+githubUrl: { url: "https://github.com/iangeldm/my-project", isPrivate: false }
+liveUrl: "https://my-project.vercel.app"
+image: "../../assets/projects/my-project.webp"
 featured: true
 status: "completed" # completed | in-progress | planned | paused | beta
 ---
-Cuerpo en Markdown con el detalle del proyecto.
+The detail of the project, in Markdown.
 ```
 
-Repite el mismo archivo en `src/content/projects/en/`, coloca la imagen en
-`src/content/assets/projects/` y `pnpm dev` la recoge sin tocar código.
+Repeat the file in `src/content/projects/en/` and put the image in
+`src/content/assets/projects/`. No code changes are needed.
 
-## Licencias
+## Documentation
 
-- Código bajo licencia MIT — ver [LICENSE](LICENSE).
-- Tipografías (Geist Pixel, JetBrains Mono, Nunito) bajo licencia SIL Open
-  Font License.
+| Document                             | Contents                                           |
+| ------------------------------------ | -------------------------------------------------- |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute: bugs, branches, commits and PRs |
+| [`SECURITY.md`](SECURITY.md)         | How to report a vulnerability privately            |
+| [`CHANGELOG.md`](CHANGELOG.md)       | History of changes                                 |
+| [`PRODUCT.md`](PRODUCT.md)           | Product: users, purpose and principles             |
 
-## Autor
+## Support the project
+
+If Angel DM is useful to you, you can buy me a coffee or give the repo a star ⭐.
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-Support%20Angel%20DM-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
+
+## License
+
+- Code under the [MIT](LICENSE) license.
+- Fonts (Geist Pixel, JetBrains Mono, Nunito) under the SIL Open Font License.
+
+## Author
 
 **Angel De La Torre**
 
@@ -129,8 +132,8 @@ Repite el mismo archivo en `src/content/projects/en/`, coloca la imagen en
 
 <div align="center">
 
-Si te sirvió algo de este repo, deja una estrella ⭐
+If anything in this repo helped you, leave a star ⭐
 
-Hecho por [Angel DM](https://angeldm.dev)
+A project by [Angel DM](https://angeldm.dev)
 
 </div>

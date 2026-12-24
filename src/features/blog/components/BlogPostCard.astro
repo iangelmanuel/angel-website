@@ -6,32 +6,26 @@ import { Calendar, ArrowRight } from "lucide-react"
 
 import { ui, useI18n } from "@/i18n"
 import { routes } from "@/config/routes"
-import { getCardAccent } from "@/libs/card-accent"
 import { dateFormatter } from "@/libs/date-formatter"
 
 import type { CollectionEntry } from "astro:content"
 
 type Props = {
   id: string
-  index: number
   data: CollectionEntry<"blog">["data"]
   isWide?: boolean
 }
 
-const { id, index, data, isWide = false } = Astro.props
+const { id, data, isWide = false } = Astro.props
 
 const { t, lang, design } = useI18n(Astro)
 const blog = t(ui.blog)
 
 const slug = id.split("/").pop()
-const accent = getCardAccent(index)
 const href = `${getRelativeLocaleUrl(lang, routes[design].blog)}/${slug}`
 ---
 
-<article
-  class:list={["win-card group", { "md:col-span-2": isWide }]}
-  style={`--card-color: var(--${accent})`}
->
+<article class:list={["win-card group", { "md:col-span-2": isWide }]}>
   {design === "TERMINAL" && (
     <div class="win-card-bar">
       <div class="win-card-dots">
@@ -92,7 +86,7 @@ const href = `${getRelativeLocaleUrl(lang, routes[design].blog)}/${slug}`
       <footer class="mt-auto">
         <a
           href={href}
-          class="btn-secondary btn-sm w-full"
+          class="btn-secondary read-more btn-sm w-full"
         >
           <ArrowRight className="size-3" />
           {blog.readMore}

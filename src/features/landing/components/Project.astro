@@ -6,6 +6,7 @@ import { Calendar, ExternalLink } from "lucide-react"
 
 import { ui, useI18n } from "@/i18n"
 import { dateFormatter } from "@/libs/date-formatter"
+import { readableText } from "@/libs/readable-text"
 
 import type { CollectionEntry } from "astro:content"
 
@@ -28,7 +29,7 @@ const visibleTechnologies = isLead ? 6 : 4
 
 <article
   class:list={["win-card group", { "md:col-span-2": isWide }]}
-  style={`--card-color: ${data.color}`}
+  style={`--card-color: ${data.color}; --card-color-text: ${readableText(data.color)}`}
 >
   {design === "TERMINAL" && (
     <div class="win-card-bar">

@@ -95,29 +95,29 @@ export const SITE = {
   social: {
     github: {
       label: "GitHub",
-      handle: "@iangelmanuel",
-      url: "https://github.com/iangelmanuel",
+      handle: "@iangeldm",
+      url: "https://github.com/iangeldm",
       icon: "github",
       color: "var(--foreground)"
     },
     linkedin: {
       label: "LinkedIn",
-      handle: "in/iangelmanuel",
-      url: "https://www.linkedin.com/in/iangelmanuel",
+      handle: "in/iangeldm",
+      url: "https://www.linkedin.com/in/iangeldm",
       icon: "linkedin",
       color: "#0A66C2"
     },
     x: {
       label: "X",
-      handle: "@iangelmanuel",
-      url: "https://x.com/iangelmanuel",
+      handle: "@iangeldm",
+      url: "https://x.com/iangeldm",
       icon: "x",
       color: "var(--foreground)"
     },
     instagram: {
       label: "Instagram",
-      handle: "@iangelmanuel",
-      url: "https://www.instagram.com/iangelmanuel",
+      handle: "@iangeldm",
+      url: "https://www.instagram.com/iangeldm",
       icon: "instagram",
       color: "#E4405F"
     },
@@ -327,8 +327,8 @@ export const SITE = {
     imageHeight: 630,
 
     ogType: "website" as "website" | "article",
-    twitterAuthor: "@iangelmanuel" as string | null,
-    twitterHandle: "@iangelmanuel" as string | null,
+    twitterAuthor: "@iangeldm" as string | null,
+    twitterHandle: "@iangeldm" as string | null,
     twitterCard: "summary_large_image" as
       "summary" | "summary_large_image" | "app" | "player",
     noindex: false,

@@ -103,7 +103,7 @@ Pero la tecnología comenzó a evolucionar rápidamente. Aparecieron modelos muc
 
 ## Todavía estoy aprendiendo
 
-Hoy estoy cerca de terminar mi carrera de Negocios y Finanzas Internacionales y, al mismo tiempo, sigo estudiando desarrollo web, inteligencia artificial, automatización y negocios. También sigo construyendo proyectos. Estoy trabajando en soluciones para empresas y desarrollando [un CRM orientado a WhatsApp](https://solis-crm-whatsapp.vercel.app) que busca facilitar la gestión de conversaciones con clientes utilizando inteligencia artificial como una primera capa de atención, capaz de responder preguntas sencillas y escalar una conversación a un asesor cuando sea necesario.
+Hoy estoy cerca de terminar mi carrera de Negocios y Finanzas Internacionales y, al mismo tiempo, sigo estudiando desarrollo web, inteligencia artificial, automatización y negocios. También sigo construyendo proyectos. Estoy trabajando en soluciones para empresas y desarrollando [un CRM orientado a WhatsApp](https://solaris-crm.vercel.app) que busca facilitar la gestión de conversaciones con clientes utilizando inteligencia artificial como una primera capa de atención, capaz de responder preguntas sencillas y escalar una conversación a un asesor cuando sea necesario.
 
 ![Jack y yo](../../assets/blog/de-negocios-a-full-stack/jack.webp)
 

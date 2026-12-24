@@ -9,7 +9,7 @@ technologies:
   - portable-pty
   - wry
 githubUrl:
-  url: "https://github.com/iangelmanuel/xlr8"
+  url: "https://github.com/iangeldm/xlr8"
   isPrivate: false
 liveUrl: "https://xlr8-terminal-website.vercel.app"
 image: "../../assets/projects/xlr8-project.webp"

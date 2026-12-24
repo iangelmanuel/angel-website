@@ -62,7 +62,7 @@ Requisitos:
 - **pnpm** ≥ 12.30.1 (el repo fija `pnpm@12.30.1` vía `packageManager`)
 
 ```bash
-git clone https://github.com/iangelmanuel/angel-website.git
+git clone https://github.com/iangeldm/angel-website.git
 cd angel-website
 cp .env.template .env   # añade RESEND_API_KEY y CONTACT_FROM_EMAIL
 pnpm install
@@ -98,8 +98,7 @@ title: "Mi Proyecto"
 description: "Qué resuelve, en una frase."
 publishDate: 2026-09-07
 technologies: ["Astro", "TypeScript"]
-githubUrl:
-  { url: "https://github.com/iangelmanuel/mi-proyecto", isPrivate: false }
+githubUrl: { url: "https://github.com/iangeldm/mi-proyecto", isPrivate: false }
 liveUrl: "https://mi-proyecto.vercel.app"
 image: "../../assets/projects/mi-proyecto.webp"
 featured: true
@@ -121,9 +120,9 @@ Repite el mismo archivo en `src/content/projects/en/`, coloca la imagen en
 
 **Angel De La Torre**
 
-- GitHub: [@iangelmanuel](https://github.com/iangelmanuel)
-- LinkedIn: [@iangelmanuel](https://www.linkedin.com/in/iangelmanuel)
-- X: [@iangelmanuel](https://x.com/iangelmanuel)
+- GitHub: [@iangeldm](https://github.com/iangeldm)
+- LinkedIn: [@iangeldm](https://www.linkedin.com/in/iangeldm)
+- X: [@iangeldm](https://x.com/iangeldm)
 - Website: [angeldm.dev](https://angeldm.dev)
 
 ---

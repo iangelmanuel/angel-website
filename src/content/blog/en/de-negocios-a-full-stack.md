@@ -103,7 +103,7 @@ But the technology started evolving quickly. More capable models, agents, and ne
 
 ## I'm still learning
 
-Today I'm close to finishing my degree in International Business and Finance and, at the same time, I keep studying web development, artificial intelligence, automation, and business. I also keep building projects. I'm working on solutions for companies and developing [a WhatsApp-oriented CRM](https://solis-crm-whatsapp.vercel.app) that aims to make it easier to manage client conversations using artificial intelligence as a first layer of support, capable of answering simple questions and escalating a conversation to an advisor when necessary.
+Today I'm close to finishing my degree in International Business and Finance and, at the same time, I keep studying web development, artificial intelligence, automation, and business. I also keep building projects. I'm working on solutions for companies and developing [a WhatsApp-oriented CRM](https://solaris-crm.vercel.app) that aims to make it easier to manage client conversations using artificial intelligence as a first layer of support, capable of answering simple questions and escalating a conversation to an advisor when necessary.
 
 ![Jack and Me](../../assets/blog/de-negocios-a-full-stack/jack.webp)
 

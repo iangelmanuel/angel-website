@@ -21,14 +21,14 @@
   "author": {
     "name": "Angel De La Torre",
     "email": "iangelmanuel02@gmail.com",
-    "url": "https://github.com/iangelmanuel"
+    "url": "https://github.com/iangeldm"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/iangelmanuel/angel-website.git"
+    "url": "git+https://github.com/iangeldm/angel-website.git"
   },
   "bugs": {
-    "url": "https://github.com/iangelmanuel/angel-website/issues"
+    "url": "https://github.com/iangeldm/angel-website/issues"
   },
   "type": "module",
   "engines": {

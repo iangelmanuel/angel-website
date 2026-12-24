@@ -6,7 +6,7 @@
 
 ### 🐛 Reportar Bugs
 
-- Usa la [pestaña de Issues](https://github.com/iAngelManuel/angel-website/issues)
+- Usa la [pestaña de Issues](https://github.com/iangeldm/angel-website/issues)
 - Describe el problema claramente
 - Incluye pasos para reproducir el bug
 - Menciona tu sistema operativo y versión del navegador

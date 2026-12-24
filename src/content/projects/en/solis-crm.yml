@@ -20,9 +20,9 @@ technologies:
   - dnd kit
   - XYFlow
 githubUrl:
-  url: "https://github.com/iangelmanuel/solis-crm-whatsapp"
+  url: "https://github.com/iangeldm/solis-crm"
   isPrivate: true
-liveUrl: "https://solis-crm-whatsapp.vercel.app"
+liveUrl: "https://solaris-crm.vercel.app"
 image: "../../assets/projects/solis-crm-project.webp"
 featured: true
 status: "beta"

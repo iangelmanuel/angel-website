@@ -529,7 +529,7 @@ Estandarización del proyecto y actualización a Node.js 26 (LTS).
 
 ## How to Update
 
-1. Check the [releases page](https://github.com/iAngelManuel/angel-website/releases) for new versions
+1. Check the [releases page](https://github.com/iangeldm/angel-website/releases) for new versions
 2. Read the changelog to understand what changed
 3. Update your dependencies: `pnpm update`
 4. Check for any breaking changes in Content Collections schema

@@ -135,7 +135,7 @@ _No reports yet - be the first to help us improve!_
 
 - **Primary Contact**: Angel De La Torre
 - **Email**: [iangelmanuel02@gmail.com](mailto:iangelmanuel02@gmail.com)
-- **GitHub**: [@iangelmanuel](https://github.com/iangelmanuel)
+- **GitHub**: [@iangeldm](https://github.com/iangeldm)
 
 ### 📱 Emergency Contact
 
@@ -149,7 +149,7 @@ For critical vulnerabilities that pose immediate risk:
 - [OWASP Top 10](https://owasp.org/www-project-top-ten/)
 - [GitHub Security Advisories](https://github.com/advisories)
 - [Node.js Security Guidelines](https://nodejs.org/en/security/)
-- [npm Security](https://docs.npmjs.com/security)
+- [npm Security](https://docs.npmjs.com/auditing-package-dependencies-for-security-vulnerabilities)
 
 ---
 

@@ -9,7 +9,7 @@ technologies:
   - Tailwind CSS
   - Shadcn UI
 githubUrl:
-  url: "https://github.com/iangelmanuel/tesoro-app"
+  url: "https://github.com/iangeldm/tesoro-app"
   isPrivate: false
 liveUrl: "https://tesoro-app-eosin.vercel.app"
 image: "../../assets/projects/tesoro-app-project.webp"

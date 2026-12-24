@@ -1,0 +1,17 @@
+title: "SignalFrame"
+description: "Native Windows app, written in Rust, to stream to several platforms at once, horizontal and vertical. Fork of Midulive, by midudev."
+publishDate: 2026-12-23
+technologies:
+  - Rust
+  - GPUI
+  - Direct3D 11
+  - Media Foundation
+  - DirectML
+  - WebView2
+githubUrl:
+  url: "https://github.com/iangeldm/signalframe"
+  isPrivate: false
+liveUrl: "https://signal-frame-live.vercel.app"
+image: "../../assets/projects/signalframe-project.webp"
+featured: true
+status: "in-progress"

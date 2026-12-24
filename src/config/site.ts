@@ -123,8 +123,8 @@ export const SITE = {
     },
     youtube: {
       label: "YouTube",
-      handle: "@iangelmanuel",
-      url: "https://www.youtube.com/@iangelmanuel",
+      handle: "@iangeldm",
+      url: "https://www.youtube.com/@iangeldm",
       icon: "youtube",
       color: "#FF0033"
     },

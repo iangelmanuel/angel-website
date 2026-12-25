@@ -325,7 +325,10 @@ export const SITE = {
     ] as const,
     geo: { region: "ATL", latitude: 10.9685, longitude: -74.7813 },
 
-    image: "/img/logo.webp",
+    /** Logo: barra, favicon, manifest y datos estructurados. */
+    logo: "/img/logo.webp",
+    /** Tarjeta al compartir en redes, de imageWidth × imageHeight. */
+    image: "/img/opengraph-image.jpg",
     imageAlt: {
       es: "Angel De La Torre — Desarrollador Full Stack",
       en: "Angel De La Torre — Full Stack Developer"

@@ -14,7 +14,12 @@ export const GET: APIRoute = () => {
     lang: SITE.seo.locale,
     categories: SITE.seo.manifestCategories,
     icons: [
-      { src: SITE.seo.image, sizes: "any", type: "image/webp", purpose: "any" }
+      {
+        src: SITE.seo.logo,
+        sizes: "512x512",
+        type: "image/webp",
+        purpose: "any"
+      }
     ]
   }
 

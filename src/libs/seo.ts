@@ -61,7 +61,7 @@ export function webSiteLd(lang: Lang = DEFAULT_LANG) {
     url: SITE_URL,
     name: SITE.info.name,
     description: t(SITE.seo.description),
-    inLanguage: SITE.seo.locale,
+    inLanguage: SITE.seo.locales.map((l) => l.locale),
     publisher: { "@id": `${SITE_URL}#organization` }
   } as const
 }

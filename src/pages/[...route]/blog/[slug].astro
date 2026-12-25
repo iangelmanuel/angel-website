@@ -8,6 +8,7 @@ import PostDetail from "@/features/blog/sections/PostDetail.astro"
 
 import { getRouteParams } from "@/libs/route-params"
 import { blogPostingLd } from "@/libs/seo"
+import { officialUrl } from "@/libs/seo-urls"
 import { SITE } from "@/config/site"
 import { useI18n } from "@/i18n"
 
@@ -33,7 +34,7 @@ const { lang } = useI18n(Astro)
 
 const { title, description, image, publishDate, tags = [] } = post.data
 
-const canonical = new URL(Astro.url.pathname, SITE.seo.url).href
+const canonical = officialUrl(Astro.url.pathname, lang)
 const ogImage = image?.src ?? SITE.seo.image
 const publishedTime = publishDate.toISOString()
 

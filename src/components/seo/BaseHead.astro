@@ -1,6 +1,7 @@
 ---
 import { SITE } from "@/config/site"
-import { useI18n } from "@/i18n"
+import { DEFAULT_LANG, useI18n } from "@/i18n"
+import { officialUrl } from "@/libs/seo-urls"
 
 interface Props {
   title?: string
@@ -25,7 +26,7 @@ const {
   imageWidth = SITE.seo.imageWidth,
   imageHeight = SITE.seo.imageHeight,
   imageAlt,
-  canonical = new URL(Astro.url.pathname, SITE.seo.url).href,
+  canonical,
   keywords = SITE.seo.keywords,
   ogType = SITE.seo.ogType,
   noindex = SITE.seo.noindex,
@@ -34,7 +35,9 @@ const {
   tags = []
 } = Astro.props
 
-const { t } = useI18n(Astro)
+const { t, lang } = useI18n(Astro)
+const pathname = Astro.url.pathname
+const pageUrl = canonical ?? officialUrl(pathname, lang)
 
 const pageTitle = title ? `${title} — ${SITE.info.name}` : t(SITE.seo.title)
 const pageDescription = description ?? t(SITE.seo.description)
@@ -42,7 +45,10 @@ const pageDescription = description ?? t(SITE.seo.description)
 const ogImage = new URL(image, SITE.seo.url).href
 const ogImageAlt = imageAlt ?? t(SITE.seo.imageAlt)
 const isArticle = ogType === "article"
-const ogLocale = SITE.seo.locale.replace("-", "_")
+const ogLocales = SITE.seo.locales.map((l) => ({
+  lang: l.lang,
+  value: l.locale.replace("-", "_")
+}))
 const authors = SITE.info.founders.map((f) => f.name).join(", ")
 const robots = noindex ? "noindex, nofollow" : "index, follow"
 const googlebot = noindex
@@ -65,19 +71,19 @@ const googlebot = noindex
 />
 <link
   rel="canonical"
-  href={canonical}
+  href={pageUrl}
 />
 {SITE.seo.locales.map((locale) => (
   <link
     rel="alternate"
-    hreflang={locale.hreflang}
-    href={canonical}
+    hreflang={locale.lang}
+    href={officialUrl(pathname, locale.lang)}
   />
 ))}
 <link
   rel="alternate"
   hreflang="x-default"
-  href={canonical}
+  href={officialUrl(pathname, DEFAULT_LANG)}
 />
 
 <meta
@@ -107,12 +113,14 @@ const googlebot = noindex
 />
 <meta
   property="og:url"
-  content={canonical}
+  content={pageUrl}
 />
-<meta
-  property="og:locale"
-  content={ogLocale}
-/>
+{ogLocales.map((l) => (
+  <meta
+    property={l.lang === lang ? "og:locale" : "og:locale:alternate"}
+    content={l.value}
+  />
+))}
 <meta
   property="og:image"
   content={ogImage}

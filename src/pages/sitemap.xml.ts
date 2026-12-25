@@ -26,7 +26,13 @@ export const GET: APIRoute = async () => {
       lastModified: now,
       changeFrequency: "monthly",
       priority: "0.9"
-    }
+    },
+    ...["/certificates", "/en/certificates", "/links"].map((path) => ({
+      path,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: "0.6"
+    }))
   ]
 
   const posts = await getCollection("blog", (post) => !post.data.draft)

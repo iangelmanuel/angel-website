@@ -320,8 +320,8 @@ export const SITE = {
     contactRegion: "LATAM",
     languages: ["Spanish", "English"],
     locales: [
-      { hreflang: "es-CO", default: true },
-      { hreflang: "en-US", default: false }
+      { lang: "es", locale: "es-CO", default: true },
+      { lang: "en", locale: "en-US", default: false }
     ] as const,
     geo: { region: "ATL", latitude: 10.9685, longitude: -74.7813 },
 

@@ -5,7 +5,6 @@ export const GET: APIRoute = () => {
   const body = [
     "User-agent: *",
     "Allow: /",
-    "Disallow: /_astro/",
     "",
     `Sitemap: ${SITE.seo.url}/sitemap.xml`,
     `Host: ${SITE.seo.url}`,

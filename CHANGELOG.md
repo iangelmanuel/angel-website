@@ -13,6 +13,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Cada proyecto tiene su color (`color`): tiñe su tarjeta y el borde al pasar el cursor, en los dos diseños.
 - Canal de Twitch en `/links` y en los datos estructurados (`sameAs`).
 
+### Fixed
+
+- SEO: cada página enlaza con su versión en el otro idioma (`hreflang`), `/es` y `/formal` apuntan a la dirección principal, `robots.txt` deja de bloquear estilos e imágenes, y el sitemap incluye certificados y `/links`.
+
 ### Changed
 
 - La dirección oficial de la web es `https://www.angeldm.dev`: canonical, sitemap, robots, tarjetas y datos estructurados.

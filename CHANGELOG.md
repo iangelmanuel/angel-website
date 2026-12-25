@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- La dirección oficial de la web es `https://www.angeldm.dev`: canonical, sitemap, robots, tarjetas y datos estructurados.
 - Logo nuevo en la barra, `/links`, favicon, manifest, README y datos estructurados. Al compartir la web se ve una tarjeta propia de 1200 × 630 en lugar del logo.
 - El color principal del diseño TERMINAL pasa de azul a morado (`#b49cff`), y también lo usan el botón «leer-más» y los bordes de las tarjetas del blog. El botón «abrir» lleva el color de su proyecto.
 - README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.

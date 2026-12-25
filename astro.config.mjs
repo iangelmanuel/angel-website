@@ -7,7 +7,7 @@ import vercel from "@astrojs/vercel"
 import icon from "astro-icon"
 
 export default defineConfig({
-  site: "https://angel-website-pi.vercel.app/",
+  site: "https://www.angeldm.dev/",
   output: "static",
   adapter: vercel({ webAnalytics: { enabled: true } }),
   trailingSlash: "never",

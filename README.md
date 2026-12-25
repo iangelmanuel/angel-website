@@ -16,13 +16,13 @@
 [![License](https://img.shields.io/badge/license-MIT-000000)](LICENSE)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-iangeldm-FFDD00?logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/iangeldm)
 
-[**Visit the site**](https://angel-website-pi.vercel.app) &nbsp;•&nbsp;
+[**Visit the site**](https://www.angeldm.dev) &nbsp;•&nbsp;
 [**Getting started**](#getting-started) &nbsp;•&nbsp;
 [**Changelog**](CHANGELOG.md) &nbsp;•&nbsp;
 [**Contributing**](CONTRIBUTING.md) &nbsp;•&nbsp;
 [**Support**](#support-the-project)
 
-[<img src="public/img/angel-website.webp" width="880" alt="Hero in the TERMINAL design: profile photo, introduction and links to the projects and the CV">](https://angel-website-pi.vercel.app)
+[<img src="public/img/angel-website.webp" width="880" alt="Hero in the TERMINAL design: profile photo, introduction and links to the projects and the CV">](https://www.angeldm.dev)
 
 </div>
 
